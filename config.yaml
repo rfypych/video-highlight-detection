@@ -1,0 +1,47 @@
+detection:
+  audio:
+    # Threshold for detecting kill "ding" sound (0.0 - 1.0)
+    kill_sound_threshold: 0.7
+    # Time window for combat intensity detection (seconds)
+    combat_intensity_window: 3.0
+    # Minimum volume spike for highlight detection
+    volume_spike_threshold: 0.8
+    
+  ocr:
+    # Chat region in video [x1, y1, x2, y2] - adjust based on your resolution
+    # Default for 1920x1080
+    chat_region: [10, 400, 500, 700]
+    # Tesseract language
+    language: "eng"
+    # Keywords indicating a kill
+    kill_keywords:
+      - "was slain by"
+      - "was killed by"
+      - "was shot by"
+      - "was blown up by"
+      - "was fireballed by"
+      - "was pummeled by"
+      - "was doomed to fall by"
+      
+  visual:
+    # Health bar region [x1, y1, x2, y2] - adjust based on your HUD
+    health_region: [320, 1010, 560, 1040]
+    # Low health threshold (hearts)
+    low_health_threshold: 4
+    # Sample rate for visual detection (frames per second)
+    sample_fps: 2
+
+output:
+  # Seconds to include before the highlight moment
+  clip_padding_before: 4.0
+  # Seconds to include after the highlight moment
+  clip_padding_after: 2.0
+  # Merge clips that are closer than this (seconds)
+  min_clip_gap: 5.0
+  # Output video codec
+  codec: "libx264"
+  # Output video quality (lower = better, 18-28 recommended)
+  crf: 23
+
+# Your in-game name (for kill detection)
+player_name: ""
